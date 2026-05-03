@@ -7,6 +7,11 @@ predict_router = APIRouter(prefix="/predict", tags=["predict"])
 model = joblib.load('mysite/mi_model/model.pkl')
 scaler = joblib.load('mysite/mi_model/scaler.pkl')
 
+neighborhood_list = ['Blueste', 'BrDale', 'BrkSide', 'ClearCr', 'CollgCr' ,'Crawfor',
+                     'Edwards', 'Gilbert', 'IDOTRR', 'MeadowV', 'Mitchel', 'NAmes',
+                     'NPkVill', 'NWAmes', 'NoRidge', 'NridgHt', 'OldTown', 'SWISU',
+                     'Sawyer', 'SawyerW', 'Somerst', 'StoneBr', 'Timber', 'Veenker']
+
 
 @predict_router.post("/")
 async def predict(house: HousePredictSchema):
@@ -14,30 +19,7 @@ async def predict(house: HousePredictSchema):
 
     neighborhood = house_dict.pop("Neighborhood")
     neighborhood_1_0 = [
-        1 if neighborhood == "Blueste" else 0,
-        1 if neighborhood == "BrDale" else 0,
-        1 if neighborhood == "BrkSide" else 0,
-        1 if neighborhood == "ClearCr" else 0,
-        1 if neighborhood == "CollgCr" else 0,
-        1 if neighborhood == "Crawfor" else 0,
-        1 if neighborhood == "Edwards" else 0,
-        1 if neighborhood == "Gilbert" else 0,
-        1 if neighborhood == "IDOTRR" else 0,
-        1 if neighborhood == "MeadowV" else 0,
-        1 if neighborhood == "Mitchel" else 0,
-        1 if neighborhood == "NAmes" else 0,
-        1 if neighborhood == "NPkVill" else 0,
-        1 if neighborhood == "NWAmes" else 0,
-        1 if neighborhood == "NoRidge" else 0,
-        1 if neighborhood == "NridgHt" else 0,
-        1 if neighborhood == "OldTown" else 0,
-        1 if neighborhood == "SWISU" else 0,
-        1 if neighborhood == "Sawyer" else 0,
-        1 if neighborhood == "SawyerW" else 0,
-        1 if neighborhood == "Somerst" else 0,
-        1 if neighborhood == "StoneBr" else 0,
-        1 if neighborhood == "Timber" else 0,
-        1 if neighborhood == "Veenker" else 0,
+        1 if neighborhood == i else 0 for i in neighborhood_list
     ]
 
     data = list(house_dict.values()) + neighborhood_1_0
